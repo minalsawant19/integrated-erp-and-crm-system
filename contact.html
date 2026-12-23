@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Shul Ventures</title>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style2.css">
+  <!-- Font Awesome for social icons -->
+   <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"/>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- =======================
+       HEADER
+  ======================== -->
+  <div class="header-wrapper">
+
+    <div class="top-bar">
+      <div class="social-icons">
+        <a href="https://www.facebook.com/Shul-Ventures-Pvt-Ltd-100217108036130/?modal=admin_todo_tour" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com/LtdShul" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.linkedin.com/company/shul-ventures-pvt-ltd/?viewAsMember=true" target= "_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+
+      <div class="contact-info">
+  <a href="tel:+919307376934">📞 +91-9307376934</a> |
+  <a href="mailto:career@shulventures.com">✉️ career@shulventures.com</a>
+</div>
+    </div>
+
+    <header>
+      <div class="logo">
+        <img src="image/logo1.png" alt="Shul Ventures Logo">
+      </div>
+
+        <nav aria-label="Main Navigation">
+  <!-- Menu Toggle Button -->
+  <div class="menu-toggle">
+    <i class="ri-menu-line menu-open"></i>
+    <i class="ri-close-line menu-close"></i>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html"  >About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="jobs.html">Jobs</a></li>
+    <li><a href="contact.html " class="active">Contact</a></li>
+  </ul>
+</nav>
+    </header>
+
+  </div>
+
+  <!-- =======================
+       MAIN
+  ======================== -->
+  <main>
+
+    <!-- HERO -->
+   <section class="contact-hero">
+  <img src="image/contact_hero.png" alt="Contact Us">
+</section>
+
+   
+<!-- CONTACT FORM -->
+<section class="contact-form">
+  <h2>Send Us a Message</h2>
+
+  <form id="contactForm" action="inquiry.php" method="POST">
+
+    <!-- Honeypot -->
+  <input type="text" name="website" style="display:none">
+
+  <input type="text" name="cust_name" pattern="[A-Za-z ]{3,50}" title="Enter valid name" placeholder="Your Name" required>
+
+  <input type="email" name="cust_email" placeholder="Your Email">
+
+  <input type="text" name="cust_phone" placeholder="Phone Number" pattern="[6-9]{1}[0-9]{9}"
+                title="Enter valid 10 digit number" required>
+
+  <input type="text" name="cust_address" placeholder="Your Address">
+
+  <select name="services" required>
+    <option value="">Select Service</option>
+    <option value="Training & Development">Training & Development</option>
+    <option value="Pest Control">Pest Control</option>
+    <option value="Electrical Services">Electrical Services</option>
+    <option value="Solar Services">Solar Services</option>
+    <option value="Placement">Placement</option>
+  </select>
+
+  <textarea name="cust_message" placeholder="Your Message" required></textarea>
+
+  <button type="submit" name="submit">Send Message</button>
+
+    <p id="contactMessage"></p>
+  </form>
+</section>
+
+
+    <!-- CONTACT DETAILS -->
+    <section class="contact-details">
+      <h2>Reach Us</h2>
+      <p><i class="fas fa-phone"></i> +91-9307376934</p>
+      <p><i class="fas fa-envelope"></i> career@shulventures.com</p>
+      <p><i class="fas fa-map-marker-alt"></i> Shul Ventures Pvt. Ltd., Nagpur, Maharashtra, India</p>
+    </section>
+
+    <!-- ✅ GOOGLE MAP ADDED -->
+    <section class="map-section">
+      <h2>Our Location</h2>
+
+      <div class="map-container">
+        <iframe 
+         src="https://www.google.com/maps?q=Shul+Ventures+Pvt+Ltd,+Plot+No.+21,+2nd+Floor,+Jiddi+App,+Gopal+Nagar+Main+Rd,+3rd+Bus+Stop,+Gayatri+Nagar,+Gopal+Nagar,+Nagpur,+Maharashtra+440022&output=embed"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =======================
+       FOOTER
+  ======================== -->
+  <footer class="site-footer">
+
+    <div class="footer-container">
+
+      <div class="footer-column">
+        <h3>Our Credentials</h3>
+        <ul class="credentials-list">
+          <li>CIN : <span>U74999MH2018PTC308404</span></li>
+          <li>PAN : <span>ABACS2141Q</span></li>
+          <li>TAN : <span>NGPS17088B</span></li>
+          <li>GST : <span>27ABACS2141Q1Z3</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h3>Follow Us</h3>
+        <p class="social-text">Let us be social</p>
+
+        <div class="social-links">
+          <a href="https://www.facebook.com/Shul-Ventures-Pvt-Ltd-100217108036130/?modal=admin_todo_tour" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com/LtdShul" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.linkedin.com/company/shul-ventures-pvt-ltd/?viewAsMember=true" target= "_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 All Rights Reserved</p>
+      <p>Designed by - Team SHUL</p>
+    </div>
+
+  </footer>
+ <script src="js/script1.js"></script>
+</body>
+</html>

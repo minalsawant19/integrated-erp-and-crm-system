@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shul Ventures Clone</title>
+  <link rel="stylesheet" href="css/style2.css">
+  <!-- Font Awesome for social icons -->
+   <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"/>
+  <!-- Font Awesome for social icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+
+
+  <!-- Sticky Wrapper -->
+<div class="header-wrapper">
+
+  <!-- Top Info Bar -->
+  <div class="top-bar">
+    <div class="social-icons">
+          <a href="https://www.facebook.com/Shul-Ventures-Pvt-Ltd-100217108036130/?modal=admin_todo_tour" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://twitter.com/LtdShul" target="_blank"><i class="fab fa-twitter"></i></a>
+          <a href="https://www.linkedin.com/company/shul-ventures-pvt-ltd/?viewAsMember=true" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+   <div class="contact-info">
+  <a href="tel:+919307376934">📞 +91-9307376934</a> |
+  <a href="mailto:career@shulventures.com">✉️ career@shulventures.com</a>
+</div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="image/logo1.png" alt="Shul Ventures Logo">
+    </div>
+
+<nav aria-label="Main Navigation">
+  <!-- Menu Toggle Button -->
+  <div class="menu-toggle">
+    <i class="ri-menu-line menu-open"></i>
+    <i class="ri-close-line menu-close"></i>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html" >Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="jobs.html" >Jobs</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+  </header>
+
+</div>
+
+  <main>
+    <!-- Hero Section with Slideshow -->
+    <section id="hero">
+      <div class="hero-slider">
+        <img src="image/placement1.png" class="active" alt="image1">
+        <img src="image/placement2.png" alt="image2">
+        <img src="image/placement3.jpg" alt="image3">
+        <img src="image/placemet4.png" alt="image4">
+       
+       
+      </div>
+       <button class="slick-prev custom-arrow">
+  <i class="fa fa-chevron-left"></i>
+</button>
+
+<button class="slick-next custom-arrow">
+  <i class="fa fa-chevron-right"></i>
+</button>
+</section>
+  
+
+
+<section class="main-container">
+        <!-- Left Side: Information -->
+    <div class="content-side">
+  <h1 class="main-title">PLACEMENT</h1>
+
+  <!-- FIRST PARAGRAPH -->
+  <div class="read-more-section">
+    <p>
+     Shul Ventures Pvt. Ltd. delivers result-driven and high-quality placement solutions across diverse industries. In today’s dynamic and competitive job landscape, we ensure candidates are matched with the right opportunities that align with their skills and career goals. We specialize in connecting top talent with reputed organizations in both public and private sectors.
+      
+    </p>
+    
+  </div><br>
+
+  <h3>Our Placement Features:</h3><br>
+  <ul class="feature-list">
+      <li>Strong Network with Leading Companies across Industries</li>
+      <li>Direct Interview Opportunities with Top Employers</li>
+      <li>Dedicated Placement Support Team</li>
+      <li>Industry-Relevant Job Opportunities</li>
+      <li>Regular Job Updates & Openings</li>
+  </ul>
+
+
+   <h3>What We Do:</h3><br>
+  <ul class="feature-list">
+      <li>Profile Screening and Shortlisting</li>
+      <li>Schedule Interviews with Reputed Companies</li>
+      <li>Guide Candidates Throughout the Hiring Process</li>
+      <li>Ensure the Right Match Between Candidate and Employer</li>
+      
+  </ul>
+
+ 
+</div>
+        <!-- Right Side: Form -->
+         <div class="form-side">
+    <div class="form-wrapper">
+        <h3>Quick Inquiry</h3>
+
+         <form action="inquiry.php" method="POST" id="inquiryForm">
+            
+            <input type="hidden" name="form_type" value="inquiry">
+
+            <select name="services" required>
+                <option value="" disabled selected>Select Service</option>
+               <option value="Training & Development">Training & Development</option>
+        <option value="Pest Control">Pest Control</option>
+        <option value="Electrical Services">Electrical Services</option>
+        <option value="Solar Services">Solar Services</option>
+        <option value="Placement">Placement</option>
+            </select>
+
+           <!-- ✅ Name -->
+                <input type="text" name="cust_name" class="form-control" placeholder="Name"
+                pattern="[A-Za-z ]{3,50}" title="Enter valid name" required>
+
+                <!-- ✅ Phone -->
+                <input type="tel" name="cust_phone" maxlength="10" class="form-control"
+                placeholder="Phone Number" pattern="[6-9]{1}[0-9]{9}"
+                title="Enter valid 10 digit number" required>
+
+                <!-- ✅ Email -->
+                <input type="email" name="cust_email" class="form-control"
+                placeholder="Email Address">
+
+                <!-- ✅ Address -->
+                <input type="text" name="cust_address" class="form-control"
+                placeholder="Address" required>
+
+                <!-- ✅ Message -->
+                <textarea name="cust_message" cols="30" rows="2"
+                placeholder="Message (max 300 characters)"
+                maxlength="300" class="form-control"></textarea>
+
+                <!-- 🛑 HONEYPOT (IMPORTANT - hidden bot trap) -->
+                <input type="text" name="website" style="display:none">
+
+                <!-- ✅ Submit -->
+                <input name="submit" type="submit" class="primary-btn" value="Submit">
+
+            <!-- Message -->
+            <p id="formMessage"></p>
+        </form>
+    </div>
+</div>
+</section>
+        <section class="partners-section">
+  <div class="container">
+    <h2 class="partners-title">Our Hiring Partners</h2>
+
+    <!-- Slider 1 (Left Direction) -->
+    <div class="slider">
+      <div class="slide-track left">
+        <img src="image/micro.png">
+        <img src="image/location.svg">
+        <img src="image/tantransh.png">
+        <img src="image/adex.webp">
+        <img src="image/arista.png">
+        <img src="image/excellon.png">
+        <img src="image/gaffis.png">
+        <img src="image/altius.png">
+        <img src="image/yala.png">
+        <img src="image/master.png">
+        <img src="image/virtual.webp">
+        
+
+
+        <!-- Duplicate -->
+        <img src="image/micro.png">
+        <img src="image/location.svg">
+        <img src="image/tantransh.png">
+        <img src="image/adex.webp">
+        <img src="image/arista.png">
+        <img src="image/excellon.png">
+        <img src="image/gaffis.png">
+        <img src="image/altius.png">
+        <img src="image/yala.png">
+        <img src="image/master.png">
+        <img src="image/virtual.webp">
+
+      </div>
+    </div>
+
+    <!-- Slider 2 (Right Direction) -->
+    <div class="slider">
+      <div class="slide-track right">
+        <img src="image/micro.png">
+        <img src="image/location.svg">
+        <img src="image/tantransh.png">
+        <img src="image/adex.webp">
+        <img src="image/arista.png">
+        <img src="image/excellon.png">
+        <img src="image/gaffis.png">
+        <img src="image/altius.png">
+        <img src="image/yala.png">
+        <img src="image/master.png">
+        <img src="image/virtual.webp">
+        
+
+        <!-- Duplicate -->
+         <img src="image/micro.png">
+        <img src="image/location.svg">
+        <img src="image/tantransh.png">
+        <img src="image/adex.webp">
+        <img src="image/arista.png">
+        <img src="image/excellon.png">
+        <img src="image/gaffis.png">
+        <img src="image/altius.png">
+        <img src="image/yala.png">
+        <img src="image/master.png">
+        <img src="image/virtual.webp">
+        
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<div id="courseModal" class="modal custom-modal">
+  <div class="modal-content">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+      <h2 id="modalTitle"></h2>
+      <button class="close-btn" onclick="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <!-- BODY -->
+    <div class="modal-body">
+      <ul id="modalList"></ul>
+    </div>
+
+  </div>
+</div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+
+  <div class="footer-container">
+
+    <div class="footer-column">
+      <h3>Our Credentials</h3>
+      <ul>
+        <li>CIN : U74999MH2018PTC308404</li>
+        <li>PAN : ABACS2141Q</li>
+        <li>TAN : NGPS17088B</li>
+        <li>GST : 27ABACS2141Q1Z3</li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3>Follow Us</h3>
+       <p class="social-text">Let us be social</p>
+      <div class="social-links">
+    <a href="https://www.facebook.com/Shul-Ventures-Pvt-Ltd-100217108036130/?modal=admin_todo_tour" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://twitter.com/LtdShul" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://www.linkedin.com/company/shul-ventures-pvt-ltd/?viewAsMember=true" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+</div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 All Rights Reserved</p>
+      <p>Designed by - Team SHUL</p>
+  </div>
+
+</footer>
+
+<script src="js.script1.js"></script>
+
+</body>
+</html>
