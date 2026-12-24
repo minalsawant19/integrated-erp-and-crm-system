@@ -12,7 +12,9 @@
     border-radius: 20px;
 }
 
+/* ================================================================ */
 /* ================== CONSULTANCY FORM SECTION ==================== */
+/* ================================================================ */
 
 /* .reg-w3 { */
 .inner-wrapper {
@@ -464,6 +466,7 @@
     border-radius: 12px;
     scrollbar-width: thin;
     scrollbar-color: #b794d6 #f7f2fa;
+    max-height: calc(100vh - 275px);
 }
 
 /* .view-clients-table-wrapper::-webkit-scrollbar { */
@@ -558,10 +561,11 @@
     /* width: 15px; */
     width: 130px;
     min-width: 125px;
-    white-space: nowrap;
-}
+    /* white-space: nowrap; */
 
-.cons-actual-table th:nth-child(6) {
+}
+.cons-actual-table th:nth-child(6) ,
+.cons-actual-table td:nth-child(6) {
     /* width: 145px;  */
     width: 195px;
     min-width: 185px;
@@ -578,16 +582,25 @@
 
 .cons-actual-table th:nth-child(8),
 .cons-actual-table td:nth-child(8) {
-    width: 70px;
+    width: 115px;
+    min-width: 115px;
+}
+
+/* .cons-actual-table thead th:nth-child(8) {
+    z-index: 3;
+    background: #53148f;
+} */
+
+.cons-actual-table th:last-child,
+.cons-actual-table td:last-child{
     position: sticky;
     right: 0;
     z-index: 2;
-    width: 115px;
-    min-width: 115px;
+    /* background: #fff; */
     box-shadow: -4px 0 10px rgba(45, 15, 75, 0.06);
 }
 
-.cons-actual-table thead th:nth-child(8) {
+.cons-actual-table thead th:last-child {
     z-index: 3;
     background: #53148f;
 }
@@ -766,6 +779,70 @@
   transform: translateX(2px);
 }
 
+
+.table-record-action-close-btn{
+     position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 80px;
+  height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #d92424 0%, #c81c1c 100%);
+  color: #fff;
+  text-decoration: none !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  /* Matched shadow color to your purple theme instead of blue */
+  box-shadow: 0 3px 8px rgba(154, 24, 24, 0.25);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.22s ease,
+              background 0.22s ease;
+}
+
+
+
+/* Subtle glossy light sweep */
+.table-record-action-close-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transition: left 0.45s ease;
+  pointer-events: none;
+}
+
+.table-record-action-close-btn:hover {
+  background: linear-gradient(135deg, #c42222 0%, #881515 100%);
+  color: #fff !important;
+  text-decoration: none !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(154, 24, 24, 0.38);
+}
+
+.table-record-action-close-btn:hover::before {
+  left: 140%;
+}
+
+/* Tactile press down when clicked */
+.table-record-action-close-btn:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 2px 5px rgba(154, 24, 24, 0.25);
+}
+
 .view-client-action-arrow {
     font-size: 9px;
     transition: transform 0.2s ease;
@@ -849,9 +926,9 @@
     overflow: visible;
 }
 
-.view-clients-table-wrapper {
+/* .view-clients-table-wrapper {
     overflow-x: auto;
-}
+} */
 
 /* ======================================================================================== */
 /* ================================= ASSOCIATE DETAILS PAGE =============================== */
