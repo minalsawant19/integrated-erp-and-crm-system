@@ -127,12 +127,11 @@ if (isset($_GET['id'])) {
             } elseif ($candidate['interview_status'] === 'Scheduled') {
                 $scheduled_candidates[] = $candidate;
             } elseif ($candidate['interview_status'] === 'Completed') {
-              $completed_candidates[] = $candidate;         
+                $completed_candidates[] = $candidate;
             } elseif ($candidate['interview_status'] === 'Rejected') {
                 $rejected_candidates[] = $candidate;
             }
         }
-        
     } else {
         echo "No associate found with the given ID.";
         exit();
@@ -163,13 +162,14 @@ foreach ($placed_candidates as $candidate) {
 }
 
 // Function to render Payment table
-function renderPaymentTable($candidates, $max_rows_to_show) {
+function renderPaymentTable($candidates, $max_rows_to_show)
+{
     if (count($candidates) === 0) {
         echo "<tr><td colspan='9'>No candidates in this category.</td></tr>";
         return;
     }
-    
-     // 🔹 Check if any candidate has TDS
+
+    // 🔹 Check if any candidate has TDS
     $show_tds_column = false;
     foreach ($candidates as $c) {
         if (!empty($c['total_tds']) && $c['total_tds'] > 0) {
@@ -182,13 +182,13 @@ function renderPaymentTable($candidates, $max_rows_to_show) {
         $base = (float)($candidate['company_pay_amount'] ?? 0);
         $company_gst = (float)($candidate['company_gst_amount'] ?? 0);
         $total = $base + $company_gst;
-        
+
         $total_paid   = (float)($candidate['total_paid'] ?? 0);
         $invoice_total = (float)($candidate['invoice_total'] ?? 0);
-         $total_tds = (float)($candidate['total_tds'] ?? 0);
-       // ✅ Balance calculation including TDS
+        $total_tds = (float)($candidate['total_tds'] ?? 0);
+        // ✅ Balance calculation including TDS
         $balance_amount = max($invoice_total - $total_paid - $total_tds, 0);
-        
+
         $payments = $candidate['payments_detail'] ?? '-';
         $paid_amounts = ['-'];
         $due_dates = ['-'];
@@ -205,53 +205,53 @@ function renderPaymentTable($candidates, $max_rows_to_show) {
         }
         if (empty($paid_amounts)) $paid_amounts = ['-'];
         if (empty($due_dates)) $due_dates = ['-'];
-        
-        
+
+
         $rows = max(count($paid_amounts), 1);
 
         $row_class = ($index >= $max_rows_to_show) ? 'extra-row' : '';
 
         for ($i = 0; $i < $rows; $i++):
 ?>
-<tr class="<?= $row_class ?>">
-    <?php if ($i === 0): ?>
-    <td><?= htmlspecialchars($candidate['candidate_name']); ?></td>
-    <td><?= number_format($base,2); ?></td>
-    <td><?= $company_gst > 0 ? number_format($company_gst,2) : '-'; ?></td>
-    <td><strong><?= number_format($total,2); ?></strong></td>
-     <?php endif; ?>
-    <td><?= number_format((float)$paid_amounts[$i],2); ?></td>
-    
+            <tr class="<?= $row_class ?>">
+                <?php if ($i === 0): ?>
+                    <td><?= htmlspecialchars($candidate['candidate_name']); ?></td>
+                    <td><?= number_format($base, 2); ?></td>
+                    <td><?= $company_gst > 0 ? number_format($company_gst, 2) : '-'; ?></td>
+                    <td><strong><?= number_format($total, 2); ?></strong></td>
+                <?php endif; ?>
+                <td><?= number_format((float)$paid_amounts[$i], 2); ?></td>
 
 
-<?php if ($show_tds_column && $i === 0): ?>
-    <td rowspan="<?= $rows ?>">
-        <?= number_format($total_tds,2); ?>
-    </td>
-<?php endif; ?>
-    
-    <td><?= number_format($balance_amount,2); ?></td>
-    <td><?= htmlspecialchars($due_dates[$i]); ?></td>
 
-    <?php if ($i === 0): ?>
-    <td rowspan="<?= $rows ?>">
-        <?php
-        
-        $status = strtolower($candidate['payment_status'] ?? '');
-        if ($status === 'defaulted') echo "<span class='badge badge-danger'>Defaulted</span>";
-        elseif ($total_paid >= $invoice_total && $invoice_total > 0) echo "<span class='btn btn-success'>Paid</span>";
-        elseif ($total_paid > 0 && $total_paid < $invoice_total) echo "<span class='btn btn-info'>Partially Paid</span>";
-        else echo "<span class='btn btn-warning'>Unpaid</span>";
-        ?>
-    </td>
-    <td rowspan="<?= $rows ?>">
-    <a href="edit-placement-payment.php?id=<?= (int)$candidate['candidate_id']; ?>"
-       class="btn btn-warning btn-sm">
-        <i class="fa fa-edit"></i> Edit Payment
-    </a>
-</td>
-    <?php endif; ?>
-</tr>
+                <?php if ($show_tds_column && $i === 0): ?>
+                    <td rowspan="<?= $rows ?>">
+                        <?= number_format($total_tds, 2); ?>
+                    </td>
+                <?php endif; ?>
+
+                <td><?= number_format($balance_amount, 2); ?></td>
+                <td><?= htmlspecialchars($due_dates[$i]); ?></td>
+
+                <?php if ($i === 0): ?>
+                    <td rowspan="<?= $rows ?>">
+                        <?php
+
+                        $status = strtolower($candidate['payment_status'] ?? '');
+                        if ($status === 'defaulted') echo "<span class='badge badge-danger' style='white-space: nowrap;'>Defaulted</span>";
+                        elseif ($total_paid >= $invoice_total && $invoice_total > 0) echo "<span class='btn btn-success' style='white-space: nowrap;'>Paid</span>";
+                        elseif ($total_paid > 0 && $total_paid < $invoice_total) echo "<span class='btn btn-info' style='white-space: nowrap;'>Partially Paid</span>";
+                        else echo "<span class='btn btn-warning' style='white-space: nowrap;'>Unpaid</span>";
+                        ?>
+                    </td>
+                    <td rowspan="<?= $rows ?>">
+                        <a href="edit-placement-payment.php?id=<?= (int)$candidate['candidate_id']; ?>"
+                            class="btn btn-warning btn-sm" style='white-space: nowrap;'>
+                            <i class="fa fa-edit"></i> Edit Payment
+                        </a>
+                    </td>
+                <?php endif; ?>
+            </tr>
 <?php
         endfor;
     }
@@ -265,9 +265,10 @@ function renderPaymentTable($candidates, $max_rows_to_show) {
 }
 
 // Function to render simple candidate tables (Scheduled / Placed / Rejected)
-function renderCandidateTable($candidates, $columns, $max_rows_to_show) {
+function renderCandidateTable($candidates, $columns, $max_rows_to_show)
+{
     if (count($candidates) === 0) {
-        echo "<tr><td colspan='".count($columns)."'>No records found.</td></tr>";
+        echo "<tr><td colspan='" . count($columns) . "'>No records found.</td></tr>";
         return;
     }
 
@@ -275,13 +276,13 @@ function renderCandidateTable($candidates, $columns, $max_rows_to_show) {
         $row_class = ($index >= $max_rows_to_show) ? 'extra-row' : '';
         echo "<tr class='{$row_class}'>";
         foreach ($columns as $col) {
-            echo "<td>".htmlspecialchars($candidate[$col] ?? '-')."</td>";
+            echo "<td>" . htmlspecialchars($candidate[$col] ?? '-') . "</td>";
         }
         echo "</tr>";
     }
 
     if (count($candidates) > $max_rows_to_show) {
-        echo "<tr class='see-more-row'><td colspan='".count($columns)."' style='text-align:center;'>
+        echo "<tr class='see-more-row'><td colspan='" . count($columns) . "' style='text-align:center;'>
               <button class='btn btn-primary btn-sm' onclick='showMoreRows(this)'>See More</button>
               </td></tr>";
     }
@@ -294,104 +295,110 @@ function renderCandidateTable($candidates, $columns, $max_rows_to_show) {
     <!-- Main content start -->
     <section id="main-content">
         <section class="wrapper">
-            <div class="form-w3layouts">
-                <!-- Associate Details -->
-                <div class="row">
+            <div class="form-w3layouts associate-detail-page">
+                <div class="associate-detail-header">
+                    <div class="associate-detail-heading">
+                        <span class="associate-detail-heading-icon" aria-hidden="true"><i class="fa fa-building-o"></i></span>
+                        <div>
+                            <h1>Associate Details</h1>
+                            <p><?= htmlspecialchars($company_name); ?></p>
+                        </div>
+                    </div>
+                    <div class="associate-detail-actions">
+                        <a href="view-associate.php" class="associate-detail-back"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back</a>
+                        <a href="update-associate.php?id=<?= $row['Id']; ?>" class="associate-detail-update"><i class="fa fa-pencil" aria-hidden="true"></i> Update</a>
+                    </div>
+                </div>
+
+                <div class="row associate-detail-half">
                     <div class="col-lg-12">
                         <section class="panel">
-                            <header class="panel-heading">
-                                Associate Details
-                            </header>
+                            <header class="panel-heading">Associate Details</header>
                             <div class="panel-body">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                            <th>Company Name</th>
-                                            <th>Address</th>
-                                            <th>Shipping Address</th>
-                                            <th>GST Number</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><?= htmlspecialchars($company_name); ?></td>
-                                            <td><?= htmlspecialchars($location); ?></td>
-                                            <td><?= htmlspecialchars($shipping_address); ?></td>
-                                            <td><?= htmlspecialchars($gst_number); ?></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                <?php
+                                $formatAssociateDetail = static function ($value) {
+                                    $value = (string) $value;
+                                    return trim($value) === '' ? '-' : htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                                };
+                                ?>
+                                <dl class="associate-detail-fields">
+                                    <div>
+                                        <dt>Company Name</dt>
+                                        <dd><?= $formatAssociateDetail($company_name); ?></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Address</dt>
+                                        <dd><?= $formatAssociateDetail($location); ?></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Shipping Address</dt>
+                                        <dd><?= $formatAssociateDetail($shipping_address); ?></dd>
+                                    </div>
+                                    <div>
+                                        <dt>GST Number</dt>
+                                        <dd><?= $formatAssociateDetail($gst_number); ?></dd>
+                                    </div>
+                                </dl>
                             </div>
                         </section>
                     </div>
-                </div>    
-                
-                
-                
-                <div class="row">
-    <div class="col-lg-12">
-        <section class="panel">
-            <header class="panel-heading">
-                Company Work Details
-            </header>
-            <div class="panel-body">
-                <table class="table">
-                    <thead>
-                        <tr>
-                            <th>Working Domain</th>
-                            <th>Working Technology</th>
-                            <th>No. of Employees</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><?= htmlspecialchars($working_domain); ?></td>
-                            <td><?= htmlspecialchars($working_technology); ?></td>
-                            <td><?= htmlspecialchars($no_of_employee); ?></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </div>
-</div>
-
-                
-                
-                
-
+                </div>
+                <div class="row associate-detail-half">
+                    <div class="col-lg-12">
+                        <section class="panel">
+                            <header class="panel-heading">Company Work Details</header>
+                            <div class="panel-body">
+                                <dl class="associate-detail-fields">
+                                    <div>
+                                        <dt>Working Domain</dt>
+                                        <dd><?= htmlspecialchars($working_domain); ?></dd>
+                                    </div>
+                                    <div>
+                                        <dt>Working Technology</dt>
+                                        <dd><?= htmlspecialchars($working_technology); ?></dd>
+                                    </div>
+                                    <div>
+                                        <dt>No. of Employees</dt>
+                                        <dd><?= htmlspecialchars($no_of_employee); ?></dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </section>
+                    </div>
+                </div>
                 <div class="row">
                     <div class="col-lg-12">
                         <section class="panel">
                             <header class="panel-heading">
                                 Contact Person Details
                             </header>
-                            <br>
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>Type</th>
-                                        <th>Contact Person</th>
-                                        <th>Phone</th>
-                                        <th>Email</th>
-                                        
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><strong>HR</strong></td>
-                                        <td><?= htmlspecialchars($contact_person); ?></td>
-                                        <td><?= htmlspecialchars($phone); ?></td>
-                                        <td><?= htmlspecialchars($email); ?></td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Manager</strong></td>
-                        <td><?= htmlspecialchars($manager_name); ?></td>
-                        <td><?= htmlspecialchars($manager_phone); ?></td>
-                        <td><?= htmlspecialchars($manager_email); ?></td>
-                    </tr>
-                                </tbody>
-                            </table>
+                            <div class="associate-detail-table-wrap associate-detail-table-wide">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Type</th>
+                                            <th>Contact Person</th>
+                                            <th>Phone</th>
+                                            <th>Email</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>HR</strong></td>
+                                            <td><?= htmlspecialchars($contact_person); ?></td>
+                                            <td><?= htmlspecialchars($phone); ?></td>
+                                            <td><?= htmlspecialchars($email); ?></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Manager</strong></td>
+                                            <td><?= htmlspecialchars($manager_name); ?></td>
+                                            <td><?= htmlspecialchars($manager_phone); ?></td>
+                                            <td><?= htmlspecialchars($manager_email); ?></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </section>
                     </div>
                 </div>
@@ -402,163 +409,152 @@ function renderCandidateTable($candidates, $columns, $max_rows_to_show) {
                             <header class="panel-heading">
                                 Packages Details
                             </header>
-                            <br>
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>Pay Package Fresher</th>
-                                        <th>Pay Package Experienced</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><?= htmlspecialchars($pay_package_fresher); ?></td>
-                                        <td><?= htmlspecialchars($pay_package_experienced); ?></td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                            <div class="associate-detail-table-wrap">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Pay Package Fresher</th>
+                                            <th>Pay Package Experienced</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><?= htmlspecialchars($pay_package_fresher); ?></td>
+                                            <td><?= htmlspecialchars($pay_package_experienced); ?></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </section>
                     </div>
                 </div>
-                
-                
+
+
                 <div class="row">
-    <div class="col-lg-12">
-        <section class="panel">
-            <header class="panel-heading">
-                SLA & Invoice Details
-            </header>
-            <br>
-            <table class="table">
-                <thead>
-                    <tr>
-                        <th>SLA Agreed</th>
-                        <th>Pay For Fresher</th>
-                        <th>Pay For Experienced</th>
-                        <th>Invoice Send Text</th>
-                        <th>SLA Document</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><?= htmlspecialchars($sla_agreed); ?></td>
-                        
-                        <?php if ($sla_agreed === 'YES'): ?>
-                            <td><?= htmlspecialchars($pay_for_fresher); ?></td>
-                            <td><?= htmlspecialchars($pay_for_experienced); ?></td>
-                        <?php else: ?>
-                            <td>-</td>
-                            <td>-</td>
-                        <?php endif; ?>
-                        
-                        <td><?= htmlspecialchars($row['invoice_send_text'] ?? '-'); ?></td>
-                        
-                        <td>
-                            <?php if (!empty($row['sla_document']) && file_exists('uploads/sla/' . $row['sla_document'])): ?>
-                                <a href="uploads/sla/<?= $row['sla_document']; ?>" target="_blank">
-                                    View / Download
-                                </a>
-                            <?php else: ?>
-                                Not Uploaded
-                            <?php endif; ?>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-    </div>
-</div>
-                
-                
-                
-                
-                
-<!-- Payment Details -->
-<div class="row">
-<div class="col-lg-12">
-<section class="panel">
-<header class="panel-heading">Payment Details</header>
-<br>
+                    <div class="col-lg-12">
+                        <section class="panel">
+                            <header class="panel-heading">
+                                SLA & Invoice Details
+                            </header>
+                            <div class="associate-detail-table-wrap associate-detail-table-wide">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>SLA Agreed</th>
+                                            <th>Pay For Fresher</th>
+                                            <th>Pay For Experienced</th>
+                                            <th>Invoice Send Text</th>
+                                            <th>SLA Document</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><?= htmlspecialchars($sla_agreed); ?></td>
 
-<div class="btn-group">
-    <button class="btn btn-success" onclick="showPaymentSection('paidSection')">Paid</button>
-    <button class="btn btn-info" onclick="showPaymentSection('partialSection')">Partially Paid</button>
-    <button class="btn btn-warning" onclick="showPaymentSection('unpaidSection')">Unpaid</button>
-    <button class="btn btn-danger" onclick="showPaymentSection('defaultedSection')">Defaulted</button>
-</div>
-<br><br>
+                                            <?php if ($sla_agreed === 'YES'): ?>
+                                                <td><?= htmlspecialchars($pay_for_fresher); ?></td>
+                                                <td><?= htmlspecialchars($pay_for_experienced); ?></td>
+                                            <?php else: ?>
+                                                <td>-</td>
+                                                <td>-</td>
+                                            <?php endif; ?>
 
-<?php
-$payment_categories = [
-    'paidSection' => $paid_candidates,
-    'partialSection' => $partial_candidates,
-    'unpaidSection' => $unpaid_candidates,
-    'defaultedSection' => $defaulted_candidates
-];
+                                            <td><?= htmlspecialchars($row['invoice_send_text'] ?? '-'); ?></td>
 
-foreach($payment_categories as $id => $candidates):
-?>
-<div id="<?= $id ?>" class="payment-category" style="display:none;">
-<table class="table table-bordered">
-<thead>
-<tr>
-    <th>Candidate Name</th>
-    <th>Base Amount</th>
-    <th>GST Amount</th>
-    <th>Total Amount</th>
-    <th>Paid Amount</th>
-     <?php
-    $show_tds = false;
-    foreach ($candidates as $c) {
-        if (!empty($c['total_tds']) && $c['total_tds'] > 0) {
-            $show_tds = true;
-            break;
-        }
-    }
-    if ($show_tds) {
-        echo "<th>TDS Amount</th>";
-    }
-    ?>
-    <th>Balance Amount</th>   <!-- ✅ NEW -->
-    <th>Due Date</th>
-    <th>Status</th>
-    <th>Action</th>
-</tr>
-</thead>
-<tbody>
-<?php renderPaymentTable($candidates, $max_rows_to_show); ?>
-</tbody>
-</table>
-</div>
-<?php endforeach; ?>
-
-</section>
-</div>
-</div>
-
-
+                                            <td>
+                                                <?php if (!empty($row['sla_document']) && file_exists('uploads/sla/' . $row['sla_document'])): ?>
+                                                    <a href="uploads/sla/<?= $row['sla_document']; ?>" target="_blank">
+                                                        View / Download
+                                                    </a>
+                                                <?php else: ?>
+                                                    Not Uploaded
+                                                <?php endif; ?>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+                <!-- Payment Details -->
+                <div class="row">
+                    <div class="col-lg-12">
+                        <section class="panel">
+                            <header class="panel-heading">Payment Details</header>
+                            <br>
+                            <div class="btn-group">
+                                <button class="btn btn-success" onclick="showPaymentSection('paidSection')">Paid</button>
+                                <button class="btn btn-info" onclick="showPaymentSection('partialSection')">Partially Paid</button>
+                                <button class="btn btn-warning" onclick="showPaymentSection('unpaidSection')">Unpaid</button>
+                                <button class="btn btn-danger" onclick="showPaymentSection('defaultedSection')">Defaulted</button>
+                            </div>
+                            <br><br>
+                            <?php
+                            $payment_categories = [
+                                'paidSection' => $paid_candidates,
+                                'partialSection' => $partial_candidates,
+                                'unpaidSection' => $unpaid_candidates,
+                                'defaultedSection' => $defaulted_candidates
+                            ];
+                            foreach ($payment_categories as $id => $candidates):
+                            ?>
+                                <div id="<?= $id ?>" class="payment-category" style="display:none;">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Candidate Name</th>
+                                                <th>Base Amount</th>
+                                                <th>GST Amount</th>
+                                                <th>Total Amount</th>
+                                                <th>Paid Amount</th>
+                                                <?php
+                                                $show_tds = false;
+                                                foreach ($candidates as $c) {
+                                                    if (!empty($c['total_tds']) && $c['total_tds'] > 0) {
+                                                        $show_tds = true;
+                                                        break;
+                                                    }
+                                                }
+                                                if ($show_tds) {
+                                                    echo "<th>TDS Amount</th>";
+                                                }
+                                                ?>
+                                                <th>Balance Amount</th> <!-- âœ… NEW -->
+                                                <th>Due Date</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php renderPaymentTable($candidates, $max_rows_to_show); ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            <?php endforeach; ?>
+                        </section>
+                    </div>
+                </div>
                 <!-- Split Button Dropdown for Candidates -->
-     <div class="row">
-    <div class="col-lg-12">
-        <div class="btn-group" role="group">
-            <button type="button" class="btn btn-scheduled" id="toggleScheduledCandidates">
-                Show Scheduled Candidates
-            </button>
-            <button type="button" class="btn btn-info" id="toggleCompletedCandidates">
-                Show Completed Candidates
-            </button>
-            <button type="button" class="btn btn-placed" id="togglePlacedCandidates">
-                Show Placed Candidates
-            </button>
-            <button type="button" class="btn btn-rejected" id="toggleRejectedCandidates">
-                Show Rejected Candidates
-            </button>
-        </div>
-    </div>
-</div>
+                <div class="row associate-detail-candidate-actions">
+                    <div class="col-lg-12">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-scheduled" id="toggleScheduledCandidates">
+                                Show Scheduled Candidates
+                            </button>
+                            <button type="button" class="btn btn-info" id="toggleCompletedCandidates">
+                                Show Completed Candidates
+                            </button>
+                            <button type="button" class="btn btn-placed" id="togglePlacedCandidates">
+                                Show Placed Candidates
+                            </button>
+                            <button type="button" class="btn btn-rejected" id="toggleRejectedCandidates">
+                                Show Rejected Candidates
+                            </button>
+                        </div>
+                    </div>
+                </div>
                 <br>
-
-
                 <!-- Scheduled Candidates Section -->
                 <div class="row" id="scheduledCandidatesSection" style="display:none;">
                     <div class="col-lg-12">
@@ -566,225 +562,195 @@ foreach($payment_categories as $id => $candidates):
                             <header class="panel-heading">
                                 Scheduled Candidates
                             </header>
-                            
-                             <div class="panel-body">
-
-    <!-- LEFT SEARCH BAR -->
-    <div class="row" style="margin-bottom:10px;">
-        <div class="col-md-4">
-            <div class="search-box">
-                    <i class="glyphicon glyphicon-search"></i>
-                </span>
-                <input type="text"
-                       id="scheduledSearch"
-                       placeholder="Search Scheduled Candidates..."
-                       onkeyup="searchTable('scheduledSearch','scheduledTable')">
-            </div>
-        </div>
-    </div>
-                            
-                            <table class="table" id="scheduledTable">
-                                <thead>
-                                    <tr>
-                                        <th>Candidate Name</th>
-                                        <th>Interview Date</th>
-                                        <th>Position</th>
-                                        <th>Interview Time</th>
-                                        <th>Interview Status</th>
-                                        <th>Remark</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php if (count($scheduled_candidates) > 0): ?>
-                                        <?php foreach ($scheduled_candidates as $candidate): ?>
-                                            <tr>
-                                                <td><a href="view-agreement-details.php?id=<?= urlencode($candidate['candidate_id']); ?>"><?= htmlspecialchars($candidate['candidate_name']); ?></td>
-                                                <td><?= htmlspecialchars($candidate['interview_date']); ?></td>
-                                                <td><?= htmlspecialchars($candidate['position']); ?></td>
-                                                <td><?= htmlspecialchars($candidate['interview_time']); ?></td>
-                                                <td><?= htmlspecialchars($candidate['interview_status']); ?></td>
-                                                <td><?= htmlspecialchars($candidate['remark']); ?></td>
-                                            </tr>
-                                        <?php endforeach; ?>
-                                    <?php else: ?>
+                            <div class="panel-body">
+                                <!-- LEFT SEARCH BAR -->
+                                <div class="row" style="margin-bottom:10px;">
+                                    <div class="col-md-4">
+                                        <div class="search-box">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                            </span>
+                                            <input type="text"
+                                                id="scheduledSearch"
+                                                placeholder="Search Scheduled Candidates..."
+                                                onkeyup="searchTable('scheduledSearch','scheduledTable')">
+                                        </div>
+                                    </div>
+                                </div>
+                                <table class="table" id="scheduledTable">
+                                    <thead>
                                         <tr>
-                                            <td colspan="6">No scheduled candidates.</td>
+                                            <th>Candidate Name</th>
+                                            <th>Interview Date</th>
+                                            <th>Position</th>
+                                            <th>Interview Time</th>
+                                            <th>Interview Status</th>
+                                            <th>Remark</th>
                                         </tr>
-                                    <?php endif; ?>
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                        <?php if (count($scheduled_candidates) > 0): ?>
+                                            <?php foreach ($scheduled_candidates as $candidate): ?>
+                                                <tr>
+                                                    <td><?= htmlspecialchars($candidate['candidate_name']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['interview_date']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['position']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['interview_time']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['interview_status']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['remark']); ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <tr>
+                                                <td colspan="6">No scheduled candidates.</td>
+                                            </tr>
+                                        <?php endif; ?>
+                                    </tbody>
+                                </table>
                         </section>
                     </div>
                 </div>
-                
                 <!-- Completed Candidates Section -->
-<div class="row" id="completedCandidatesSection" style="display:none;">
-    <div class="col-lg-12">
-        <section class="panel">
+                <div class="row" id="completedCandidatesSection" style="display:none;">
+                    <div class="col-lg-12">
+                        <section class="panel">
+                            <header class="panel-heading">
+                                Completed Candidates
+                            </header>
+                            <div class="panel-body">
+                                <div class="row" style="margin-bottom:10px;">
+                                    <div class="col-md-4">
+                                        <div class="search-box">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                            <input type="text"
+                                                id="completedSearch"
+                                                placeholder="Search Completed Candidates..."
+                                                onkeyup="searchTable('completedSearch','completedTable')">
+                                        </div>
+                                    </div>
+                                </div>
+                                <table class="table" id="completedTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Candidate Name</th>
+                                            <th>Interview Date</th>
+                                            <th>Position</th>
+                                            <th>Interview Time</th>
+                                            <th>Interview Status</th>
+                                            <th>Remark</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php if (count($completed_candidates) > 0): ?>
+                                            <?php foreach ($completed_candidates as $candidate): ?>
+                                                <tr>
+                                                    <td>
+                                                        <?= htmlspecialchars($candidate['candidate_name']); ?>
+                                                    </td>
 
-            <header class="panel-heading">
-                Completed Candidates
-            </header>
+                                                    <td>
+                                                        <?= htmlspecialchars($candidate['interview_date']); ?>
+                                                    </td>
 
-            <div class="panel-body">
+                                                    <td>
+                                                        <?= htmlspecialchars($candidate['position']); ?>
+                                                    </td>
 
-                <div class="row" style="margin-bottom:10px;">
-                    <div class="col-md-4">
-                        <div class="search-box">
-                            <i class="glyphicon glyphicon-search"></i>
+                                                    <td>
+                                                        <?= htmlspecialchars($candidate['interview_time']); ?>
+                                                    </td>
 
-                            <input type="text"
-                                   id="completedSearch"
-                                   placeholder="Search Completed Candidates..."
-                                   onkeyup="searchTable('completedSearch','completedTable')">
-                        </div>
+                                                    <td>
+                                                        <?= htmlspecialchars($candidate['interview_status']); ?>
+                                                    </td>
+
+                                                    <td>
+                                                        <?= htmlspecialchars($candidate['remark']); ?>
+                                                    </td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <tr>
+                                                <td colspan="6">
+                                                    No completed candidates.
+                                                </td>
+                                            </tr>
+                                        <?php endif; ?>
+                                    </tbody>
+                                </table>
+                                <footer class="panel-footer">
+                                    <span class="badge badge-info" style="font-size:16px;">
+                                        Total Completed:
+                                        <?= count($completed_candidates); ?>
+                                    </span>
+                                </footer>
+                            </div>
+                        </section>
                     </div>
                 </div>
-
-                <table class="table" id="completedTable">
-
-                    <thead>
-                        <tr>
-                            <th>Candidate Name</th>
-                            <th>Interview Date</th>
-                            <th>Position</th>
-                            <th>Interview Time</th>
-                            <th>Interview Status</th>
-                            <th>Remark</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                    <?php if (count($completed_candidates) > 0): ?>
-
-                        <?php foreach ($completed_candidates as $candidate): ?>
-
-                            <tr>
-
-                                <td><a href="view-agreement-details.php?id=<?= urlencode($candidate['candidate_id']); ?>">
-                                    <?= htmlspecialchars($candidate['candidate_name']); ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($candidate['interview_date']); ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($candidate['position']); ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($candidate['interview_time']); ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($candidate['interview_status']); ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($candidate['remark']); ?>
-                                </td>
-
-                            </tr>
-
-                        <?php endforeach; ?>
-
-                    <?php else: ?>
-
-                        <tr>
-                            <td colspan="6">
-                                No completed candidates.
-                            </td>
-                        </tr>
-
-                    <?php endif; ?>
-
-                    </tbody>
-
-                </table>
-
-                <footer class="panel-footer">
-
-                    <span class="badge badge-info" style="font-size:16px;">
-                        Total Completed:
-                        <?= count($completed_candidates); ?>
-                    </span>
-
-                </footer>
-
-            </div>
-
-        </section>
-    </div>
-</div>
-
-
-
                 <!-- Placed Candidates Section -->
-<div class="row" id="placedCandidatesSection" style="display:none;">
-    <div class="col-lg-12">
-        <section class="panel">
-            <header class="panel-heading">
-                Placed Candidates
-            </header>
-            
-            <div class="panel-body">
+                <div class="row" id="placedCandidatesSection" style="display:none;">
+                    <div class="col-lg-12">
+                        <section class="panel">
+                            <header class="panel-heading">
+                                Placed Candidates
+                            </header>
 
-<div class="row" style="margin-bottom:10px;">
-    <div class="col-md-4">
-        <div class="search-box">
-                <i class="glyphicon glyphicon-search"></i>
-            </span>
-            <input type="text"
-                   id="placedSearch"
-                   placeholder="Search Placed Candidates..."
-                   onkeyup="searchTable('placedSearch','placedTable')">
-        </div>
-    </div>
-</div>
-            
-            <table class="table" id="placedTable">
-                <thead>
-                    <tr>
-                        <th>Candidate Name</th>
-                        <!--<th>Interview Date</th>-->
-                        <th>Salary Package</th>
-                        <th>Position</th>
-                        <th>Joining Date</th>
-                        <th>HR Name</th>
-                        <th>Remark</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php if (count($placed_candidates) > 0): ?>
-                        <?php foreach ($placed_candidates as $candidate): ?>
-                            <tr>
-                                <td><a href="view-agreement-details.php?id=<?= urlencode($candidate['candidate_id']); ?>"><?= htmlspecialchars($candidate['candidate_name']); ?></td>
-                                <!--<td><?= htmlspecialchars($candidate['interview_date']); ?></td>-->
-                                <td><?= htmlspecialchars($candidate['salary_package']); ?></td>
-                                <td><?= htmlspecialchars($candidate['position']); ?></td>
-                                <td><?= htmlspecialchars($candidate['joining_date']); ?></td>
-                                <td><?= htmlspecialchars($candidate['hr_name']); ?></td>
-                                <td><?= htmlspecialchars($candidate['remark']); ?></td>
-                            </tr>
-                        <?php endforeach; ?>
-                    <?php else: ?>
-                        <tr>
-                            <td colspan="7">No placed candidates.</td>
-                        </tr>
-                    <?php endif; ?>
-                </tbody>
-            </table>
-            <!-- Display Total Placed Candidates Below the Table -->
-            <footer class="panel-footer">
-                <span class="badge badge-info" style="font-size: 16px;" >
-                    Total Placed: <?= count($placed_candidates); ?>
-                </span>
-            </footer>
-        </section>
-    </div>
-</div>
+                            <div class="panel-body">
+
+                                <div class="row" style="margin-bottom:10px;">
+                                    <div class="col-md-4">
+                                        <div class="search-box">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                            </span>
+                                            <input type="text"
+                                                id="placedSearch"
+                                                placeholder="Search Placed Candidates..."
+                                                onkeyup="searchTable('placedSearch','placedTable')">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <table class="table" id="placedTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Candidate Name</th>
+                                            <!--<th>Interview Date</th>-->
+                                            <th>Salary Package</th>
+                                            <th>Position</th>
+                                            <th>Joining Date</th>
+                                            <th>HR Name</th>
+                                            <th>Remark</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php if (count($placed_candidates) > 0): ?>
+                                            <?php foreach ($placed_candidates as $candidate): ?>
+                                                <tr>
+                                                    <td><?= htmlspecialchars($candidate['candidate_name']); ?></td>
+                                                    <!--<td><?= htmlspecialchars($candidate['interview_date']); ?></td>-->
+                                                    <td><?= htmlspecialchars($candidate['salary_package']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['position']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['joining_date']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['hr_name']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['remark']); ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <tr>
+                                                <td colspan="7">No placed candidates.</td>
+                                            </tr>
+                                        <?php endif; ?>
+                                    </tbody>
+                                </table>
+                                <!-- Display Total Placed Candidates Below the Table -->
+                                <footer class="panel-footer">
+                                    <span class="badge badge-info" style="font-size: 16px;">
+                                        Total Placed: <?= count($placed_candidates); ?>
+                                    </span>
+                                </footer>
+                        </section>
+                    </div>
+                </div>
 
 
                 <!-- Rejected Candidates Section -->
@@ -794,59 +760,57 @@ foreach($payment_categories as $id => $candidates):
                             <header class="panel-heading">
                                 Rejected Candidates
                             </header>
-                            
+
                             <div class="panel-body">
 
-<div class="row" style="margin-bottom:10px;">
-    <div class="col-md-4">
-        <div class="search-box">
-                <i class="glyphicon glyphicon-search"></i>
-            </span>
-            <input type="text"
-                   id="rejectedSearch"
-                   placeholder="Search Rejected Candidates..."
-                   onkeyup="searchTable('rejectedSearch','rejectedTable')">
-        </div>
-    </div>
-</div>
-                            
-                            
-                            <table class="table" id="rejectedTable">
-                                <thead>
-                                    <tr>
-                                        <th>Candidate Name</th>
-                                        <th>Interview Date</th>
-                                        <th>Position</th>
-                                        <th>Interview Time</th>
-                                        <th>Rejection Reason</th>
-                                        <th>Remark</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <?php if (count($rejected_candidates) > 0): ?>
-                                        <?php foreach ($rejected_candidates as $candidate): ?>
-                                            <tr>
-                                                <td><a href="view-agreement-details.php?id=<?= urlencode($candidate['candidate_id']); ?>"><?= htmlspecialchars($candidate['candidate_name']); ?></td>
-                                                <td><?= htmlspecialchars($candidate['interview_date']); ?></td>
-                                                <td><?= htmlspecialchars($candidate['position']); ?></td>
-                                                <td><?= htmlspecialchars($candidate['interview_time']); ?></td>
-                                                <td><?= htmlspecialchars($candidate['rejection_reason']); ?></td>
-                                                <td><?= htmlspecialchars($candidate['remark']); ?></td>
-                                            </tr>
-                                        <?php endforeach; ?>
-                                    <?php else: ?>
+                                <div class="row" style="margin-bottom:10px;">
+                                    <div class="col-md-4">
+                                        <div class="search-box">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                            </span>
+                                            <input type="text"
+                                                id="rejectedSearch"
+                                                placeholder="Search Rejected Candidates..."
+                                                onkeyup="searchTable('rejectedSearch','rejectedTable')">
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <table class="table" id="rejectedTable">
+                                    <thead>
                                         <tr>
-                                            <td colspan="6">No rejected candidates.</td>
+                                            <th>Candidate Name</th>
+                                            <th>Interview Date</th>
+                                            <th>Position</th>
+                                            <th>Interview Time</th>
+                                            <th>Rejection Reason</th>
+                                            <th>Remark</th>
                                         </tr>
-                                    <?php endif; ?>
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                        <?php if (count($rejected_candidates) > 0): ?>
+                                            <?php foreach ($rejected_candidates as $candidate): ?>
+                                                <tr>
+                                                    <td><?= htmlspecialchars($candidate['candidate_name']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['interview_date']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['position']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['interview_time']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['rejection_reason']); ?></td>
+                                                    <td><?= htmlspecialchars($candidate['remark']); ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        <?php else: ?>
+                                            <tr>
+                                                <td colspan="6">No rejected candidates.</td>
+                                            </tr>
+                                        <?php endif; ?>
+                                    </tbody>
+                                </table>
                         </section>
                     </div>
                 </div>
 
-                <!-- Update Button -->
-                <a href="update-associate.php?id=<?= $row['Id']; ?>" class="btn btn-warning">Update</a>
             </div>
         </section>
     </section>
@@ -860,85 +824,84 @@ foreach($payment_categories as $id => $candidates):
     <script src="js/jquery.scrollTo.js"></script>
 
     <script>
-    
-    function showPaymentSection(id){
-    document.querySelectorAll('.payment-category').forEach(s => s.style.display='none');
-    document.getElementById(id).style.display='block';
-}
-showPaymentSection('paidSection');
+        function showPaymentSection(id) {
+            document.querySelectorAll('.payment-category').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+        showPaymentSection('paidSection');
 
-function showMoreRows(button) {
-    const table = button.closest('table');
-    table.querySelectorAll('.extra-row').forEach(r => r.style.display='table-row');
-    button.closest('.see-more-row').style.display = 'none';
-}
-        
+        function showMoreRows(button) {
+            const table = button.closest('table');
+            table.querySelectorAll('.extra-row').forEach(r => r.style.display = 'table-row');
+            button.closest('.see-more-row').style.display = 'none';
+        }
+
         /* ================================
    ONLY ONE CANDIDATE SECTION OPEN
 ================================ */
-function toggleOnlyOne(sectionId) {
-    const sections = [
-        'scheduledCandidatesSection',
-        'completedCandidatesSection',
-        'placedCandidatesSection',
-        'rejectedCandidatesSection'
-    ];
+        function toggleOnlyOne(sectionId) {
+            const sections = [
+                'scheduledCandidatesSection',
+                'completedCandidatesSection',
+                'placedCandidatesSection',
+                'rejectedCandidatesSection'
+            ];
 
-    sections.forEach(id => {
-        const el = document.getElementById(id);
-        if (id === sectionId) {
-            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
-        } else {
-            el.style.display = 'none';
+            sections.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === sectionId) {
+                    el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+                } else {
+                    el.style.display = 'none';
+                }
+            });
         }
-    });
-}
 
-/* ================================
-   DROPDOWN CLICK EVENTS
-================================ */
-document.getElementById('toggleScheduledCandidates').addEventListener('click', function(e) {
-    e.preventDefault();
-    toggleOnlyOne('scheduledCandidatesSection');
-});
+        /* ================================
+           DROPDOWN CLICK EVENTS
+        ================================ */
+        document.getElementById('toggleScheduledCandidates').addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleOnlyOne('scheduledCandidatesSection');
+        });
 
-document.getElementById('toggleCompletedCandidates').addEventListener('click', function(e) {
-    e.preventDefault();
-    toggleOnlyOne('completedCandidatesSection');
-});
+        document.getElementById('toggleCompletedCandidates').addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleOnlyOne('completedCandidatesSection');
+        });
 
-document.getElementById('togglePlacedCandidates').addEventListener('click', function(e) {
-    e.preventDefault();
-    toggleOnlyOne('placedCandidatesSection');
-});
+        document.getElementById('togglePlacedCandidates').addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleOnlyOne('placedCandidatesSection');
+        });
 
-document.getElementById('toggleRejectedCandidates').addEventListener('click', function(e) {
-    e.preventDefault();
-    toggleOnlyOne('rejectedCandidatesSection');
-});
-        
-        
-    
-function searchTable(inputId, tableId) {
-    const input = document.getElementById(inputId);
-    const filter = input.value.toLowerCase();
-    const table = document.getElementById(tableId);
-    const tr = table.getElementsByTagName("tr");
+        document.getElementById('toggleRejectedCandidates').addEventListener('click', function(e) {
+            e.preventDefault();
+            toggleOnlyOne('rejectedCandidatesSection');
+        });
 
-    for (let i = 1; i < tr.length; i++) {
-        let found = false;
-        const td = tr[i].getElementsByTagName("td");
 
-        for (let j = 0; j < td.length; j++) {
-            if (td[j].innerText.toLowerCase().includes(filter)) {
-                found = true;
-                break;
+
+        function searchTable(inputId, tableId) {
+            const input = document.getElementById(inputId);
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById(tableId);
+            const tr = table.getElementsByTagName("tr");
+
+            for (let i = 1; i < tr.length; i++) {
+                let found = false;
+                const td = tr[i].getElementsByTagName("td");
+
+                for (let j = 0; j < td.length; j++) {
+                    if (td[j].innerText.toLowerCase().includes(filter)) {
+                        found = true;
+                        break;
+                    }
+                }
+                tr[i].style.display = found ? "" : "none";
             }
         }
-        tr[i].style.display = found ? "" : "none";
-    }
-}
-
     </script>
 </body>
+
 </html>

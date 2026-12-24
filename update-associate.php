@@ -80,180 +80,137 @@ if (isset($_GET['id'])) {
 
 <body>
 <!-- Main content start -->
-            <section id="main-content">
-                
-    <section class="wrapper">
-        <div class="reg-w3">
-
-    <div class="refollowup-card">
-
-        <div class="refollowup-header">
-
-            <div class="refollowup-title">
-
-                <span class="phone-icon">🏢</span>
-
-                <div>
-
-                    <h2>Update Associate</h2>
-
-                    <p>
-                        Update associate details
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <form action="" method="post"
-              class="refollowup-form"
-              enctype="multipart/form-data">
-
-            <!-- YOUR EXISTING FORM CONTENT -->
-
-                <div class="form-row">
-                    <input type="hidden" name="id" value="<?= htmlspecialchars($id); ?>">
-                    <div class="form-group">
-                    <label for="company_name">Company Name</label>    
-                    <input type="text" name="company_name" required value="<?= htmlspecialchars($company_name); ?>"> 
-                </div>
-            
-            <div class="form-group">
-            <label for="location">Location</label>
-            <input  type="text" name="location" required value="<?= htmlspecialchars($location); ?>">
-        </div>
-            
-            <div class="form-group">
-            <label for="working_domain">Working Domain</label>
-            <input type="text" name="working_domain" required value="<?= htmlspecialchars($working_domain); ?>">
-            </div>    
-            
-            <div class="form-group">
-            <label for="working_technology">Working Technology</label>
-            <input type="text" name="working_technology" required value="<?= htmlspecialchars($working_technology); ?>">
-        </div>
-            
-            <div class="form-group">
-            <label for="no_of_employee">No of Employee</label>
-            <input type="text" name="no_of_employee" required value="<?= htmlspecialchars($no_of_employee); ?>">
-            </div>
-
-            <div class="form-group">
-            <label for="contact_person">Contact Person</label>
-            <input type="text" name="contact_person" required value="<?= htmlspecialchars($contact_person); ?>">
-        </div>
-            
-            <div class="form-group">
-            <label for="phone">Phone</label>
-            <input type="phone" maxlength="10" name="phone" required value="<?= htmlspecialchars($phone); ?>">
-        </div>
-            
-            <div class="form-group">
-            <label for="email">Email</label>
-            <input type="text" name="email" required value="<?= htmlspecialchars($email); ?>">
-        </div>
-        
-        
-        <div class="form-group">
-    <label for="manager_name">Manager Name</label>
-    <input type="text" name="manager_name" 
-           value="<?= htmlspecialchars($manager_name); ?>">
-</div>
-
-<div class="form-group">
-    <label for="manager_phone">Manager Phone</label>
-    <input type="text" name="manager_phone" maxlength="10"
-           value="<?= htmlspecialchars($manager_phone); ?>">
-</div>
-
-<div class="form-group">
-    <label for="manager_email">Manager Email</label>
-    <input type="text" name="manager_email"
-           value="<?= htmlspecialchars($manager_email); ?>">
-</div>
-
-
-            <div class="form-group">
-            <label for="pay_package_fresher">Pay Package Fresher</label>
-            <input type="text" name="pay_package_fresher" required value="<?= htmlspecialchars($pay_package_fresher); ?>">
-        </div>
-
-            <div class="form-group">
-            <label for="pay_package_experienced">Pay Package Experienced</label>
-            <input type="text" name="pay_package_experienced" required value="<?= htmlspecialchars($pay_package_experienced); ?>">
-        </div>
-
-            <div class="form-group">
-                    <label for="sla_agreed">SLA Agreed</label>
-                    <select id="sla_agreed" name="sla_agreed" required>
-                        <option value="YES" <?= ($sla_agreed == 'YES') ? 'selected' : ''; ?>>Yes</option>
-                        <option value="NO" <?= ($sla_agreed == 'NO') ? 'selected' : ''; ?>>No</option>
-                    </select>
+<section id="main-consultancy-content">
+    <section class="out-wrapper">
+        <div class="inner-wrapper">
+            <div class="universal-form">
+                <div class="con-form-header">
+                    <div class="form-title">
+                        <span class="con-form-header-icon" aria-hidden="true"><i class="fa fa-building-o"></i></span>
+                        <div>
+                            <h2>Update Associate</h2>
+                            <p>Edit associate company details</p>
+                        </div>
                     </div>
-                    
-                    
-                    <div class="form-group full-width">
-                <label>SLA Document Upload</label>
-                <input type="file" name="sla_document" accept=".pdf,.doc,.docx,.jpg,.png">
+                </div>
 
-                <?php if (!empty($sla_document)) { ?>
-                    <small>
-                        Current File :
-                        <a href="uploads/sla/<?= htmlspecialchars($sla_document); ?>" target="_blank">
-                            View SLA
+                <form action="" method="post" class="con-actual-form" enctype="multipart/form-data">
+                    <input type="hidden" name="id" value="<?= htmlspecialchars($id); ?>">
+
+                    <div class="con-actual-form-group">
+                        <label for="company_name">Company Name <span>*</span></label>
+                        <input id="company_name" type="text" name="company_name" required value="<?= htmlspecialchars($company_name); ?>">
+                    </div>
+                    <div class="con-actual-form-group">
+                        <label for="location">Location <span>*</span></label>
+                        <input id="location" type="text" name="location" required value="<?= htmlspecialchars($location); ?>">
+                    </div>
+                    <div class="con-actual-form-row">
+                        <div class="con-actual-form-group">
+                            <label for="working_domain">Working Domain <span>*</span></label>
+                            <input id="working_domain" type="text" name="working_domain" required value="<?= htmlspecialchars($working_domain); ?>">
+                        </div>
+                        <div class="con-actual-form-group">
+                            <label for="working_technology">Working Technology <span>*</span></label>
+                            <input id="working_technology" type="text" name="working_technology" required value="<?= htmlspecialchars($working_technology); ?>">
+                        </div>
+                    </div>
+                    <div class="con-actual-form-row">
+                        <div class="con-actual-form-group">
+                            <label for="no_of_employee">No. of Employee <span>*</span></label>
+                            <input id="no_of_employee" type="text" name="no_of_employee" required value="<?= htmlspecialchars($no_of_employee); ?>">
+                        </div>
+                        <div class="con-actual-form-group">
+                            <label for="contact_person">Contact Person <span>*</span></label>
+                            <input id="contact_person" type="text" name="contact_person" required value="<?= htmlspecialchars($contact_person); ?>">
+                        </div>
+                    </div>
+                    <div class="con-actual-form-row">
+                        <div class="con-actual-form-group">
+                            <label for="phone">Mobile Number <span>*</span></label>
+                            <input id="phone" type="text" maxlength="10" name="phone" required value="<?= htmlspecialchars($phone); ?>">
+                        </div>
+                        <div class="con-actual-form-group">
+                            <label for="email">Email <span>*</span></label>
+                            <input id="email" type="text" name="email" required value="<?= htmlspecialchars($email); ?>">
+                        </div>
+                    </div>
+                    <div class="con-actual-form-row">
+                        <div class="con-actual-form-group">
+                            <label for="manager_name">Manager Name</label>
+                            <input id="manager_name" type="text" name="manager_name" value="<?= htmlspecialchars($manager_name); ?>">
+                        </div>
+                        <div class="con-actual-form-group">
+                            <label for="manager_phone">Manager Phone</label>
+                            <input id="manager_phone" type="text" name="manager_phone" maxlength="10" value="<?= htmlspecialchars($manager_phone); ?>">
+                        </div>
+                    </div>
+                    <div class="con-actual-form-group">
+                        <label for="manager_email">Manager Email</label>
+                        <input id="manager_email" type="text" name="manager_email" value="<?= htmlspecialchars($manager_email); ?>">
+                    </div>
+                    <div class="con-actual-form-row">
+                        <div class="con-actual-form-group">
+                            <label for="pay_package_fresher">Pay Package Fresher <span>*</span></label>
+                            <input id="pay_package_fresher" type="text" name="pay_package_fresher" required value="<?= htmlspecialchars($pay_package_fresher); ?>">
+                        </div>
+                        <div class="con-actual-form-group">
+                            <label for="pay_package_experienced">Pay Package Experienced <span>*</span></label>
+                            <input id="pay_package_experienced" type="text" name="pay_package_experienced" required value="<?= htmlspecialchars($pay_package_experienced); ?>">
+                        </div>
+                    </div>
+                    <div class="con-actual-form-group">
+                        <label for="sla_agreed">SLA Agreed <span>*</span></label>
+                        <select id="sla_agreed" name="sla_agreed" required>
+                            <option value="YES" <?= ($sla_agreed == 'YES') ? 'selected' : ''; ?>>Yes</option>
+                            <option value="NO" <?= ($sla_agreed == 'NO') ? 'selected' : ''; ?>>No</option>
+                        </select>
+                    </div>
+                    <div class="con-actual-form-group">
+                        <label for="sla_document">Upload SLA Document</label>
+                        <input id="sla_document" type="file" name="sla_document" accept=".pdf,.doc,.docx,.jpg,.png">
+                        <?php if (!empty($sla_document)) { ?>
+                            <small>Current File: <a href="uploads/sla/<?= htmlspecialchars($sla_document); ?>" target="_blank">View SLA</a></small>
+                        <?php } ?>
+                    </div>
+                    <div class="con-actual-form-row">
+                        <div class="con-actual-form-group">
+                            <label for="pay_for_fresher">Pay for Fresher <span>*</span></label>
+                            <input id="pay_for_fresher" type="text" name="pay_for_fresher" required value="<?= htmlspecialchars($pay_for_fresher); ?>">
+                        </div>
+                        <div class="con-actual-form-group">
+                            <label for="pay_for_experienced">Pay for Experienced <span>*</span></label>
+                            <input id="pay_for_experienced" type="text" name="pay_for_experienced" required value="<?= htmlspecialchars($pay_for_experienced); ?>">
+                        </div>
+                    </div>
+                    <div class="con-actual-form-row">
+                        <div class="con-actual-form-group">
+                            <label for="gst_number">GST Number</label>
+                            <input id="gst_number" type="text" name="gst_number" value="<?= htmlspecialchars($gst_number); ?>">
+                        </div>
+                        <div class="con-actual-form-group">
+                            <label for="shipping_address">Shipping Address</label>
+                            <input id="shipping_address" type="text" name="shipping_address" value="<?= htmlspecialchars($shipping_address); ?>">
+                        </div>
+                    </div>
+                    <div class="con-actual-form-group">
+                        <label for="invoice_number">Invoice Number</label>
+                        <input id="invoice_number" type="text" name="invoice_number" value="<?= htmlspecialchars($invoice_number); ?>" readonly>
+                    </div>
+                    <div class="con-actual-form-group">
+                        <label for="invoice_send_text">Invoice Send Text</label>
+                        <textarea id="invoice_send_text" name="invoice_send_text" rows="3"><?= htmlspecialchars($invoice_send_text) ?></textarea>
+                    </div>
+                    <div class="associate-form-actions">
+                        <a class="associate-form-cancel" href="view-associate-details.php?id=<?= rawurlencode((string) $id); ?>">
+                            <i class="fa fa-times" aria-hidden="true"></i> Cancel
                         </a>
-                    </small>
-                <?php } ?>
-            </div>
-                    
-            <div class="form-group">
-            <label for="pay_for_fresher">Pay for Fresher</label>
-            <input type="text" name="pay_for_fresher" required value="<?= htmlspecialchars($pay_for_fresher); ?>">
-        </div>
+                        <button type="submit" name="update" class="form-submit-btn">
+                            <span aria-hidden="true"><i class="fa fa-check"></i></span> Update Details
+                        </button>
+                    </div>
+                </form>
 
-            <div class="form-group">
-            <label for="pay_for_experienced">Pay for Experienced</label>
-            <input type="text" name="pay_for_experienced" required value="<?= htmlspecialchars($pay_for_experienced); ?>">
-        </div>
-
-        <div class="form-group">
-            <label for="gst_number">Gst Number</label>
-            <input type="text" name="gst_number" value="<?= htmlspecialchars($gst_number); ?>">
-            </div>
-
-           <div class="form-group">
-            <label for="shipping_address">Shipping Address</label>
-             <input type="text" name="shipping_address" value="<?= htmlspecialchars($shipping_address); ?>">
-             </div>
-
-             <div class="form-group">
-            <label for="invoice_number">Invoice Number</label>
-            <input type="text" name="invoice_number" value="<?= htmlspecialchars($invoice_number); ?>" readonly>
-        </div>
-        
-        <div class="form-group full-width">
-                <label>Invoice Send Text</label>
-                <textarea name="invoice_send_text" rows="3"><?= htmlspecialchars($invoice_send_text) ?></textarea>
-            </div>
-    </div>
-      <button
-    type="submit"
-    name="update"
-    class="submit-btn"
->
-    <span>✏️</span>
-    Update
-</button>
-    </form>
-</div>
-
-</div>
- </section>
-
-</section>
     <?php
     if (isset($_POST['update'])) {
         $id = mysqli_real_escape_string($conn, $_POST['id']);
@@ -328,7 +285,9 @@ if (isset($_GET['id'])) {
         }
     }
     ?>
-</div>
+            </div>
+        </div>
+    </section>
 </section>
 
 <!--<?php include 'footer.php'; ?>-->

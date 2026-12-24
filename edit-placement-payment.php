@@ -287,19 +287,19 @@ include 'header.php';
 ?>
 
 
-<section id="main-content">
-<section class="wrapper">
+<section id="main-consultancy-content">
+<section class="out-wrapper">
 
-<div class="reg-w3">
+<div class="inner-wrapper">
 
-    <div class="refollowup-card">
+    <div class="universal-form">
 
         <!-- HEADER -->
-        <div class="refollowup-header">
+        <div class="con-form-header">
 
-            <div class="refollowup-title">
+            <div class="form-title">
 
-                <span class="phone-icon">✏️</span>
+                <span class="con-form-header-icon">✏️</span>
 
                 <div>
                     <h2>Edit Placement & Payment Details</h2>
@@ -317,14 +317,14 @@ include 'header.php';
         <?php endif; ?>
 
         <!-- FORM -->
-        <form method="POST" class="refollowup-form">
+        <form method="POST" class="con-actual-form">
 
             <!-- PLACEMENT DETAILS -->
             <h3>Placement Information</h3>
 
-            <div class="form-row">
+            <div class="con-actual-form-row">
 
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label>Salary Package</label>
 
                     <input type="text"
@@ -333,7 +333,7 @@ include 'header.php';
                            required>
                 </div>
 
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label>Joining Date</label>
 
                     <input type="date"
@@ -342,7 +342,7 @@ include 'header.php';
                            required>
                 </div>
 
-                <div class="form-group">
+                <div class="con-actual-form-group">
                     <label>Payment Type</label>
 
                     <select name="payment_type"
@@ -375,9 +375,9 @@ include 'header.php';
 
                 <h3>Company Payment Details</h3>
 
-                <div class="form-row">
+                <div class="con-actual-form-row">
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
                         <label>Company Base Amount (₹)</label>
 
                         <input type="text"
@@ -388,7 +388,7 @@ include 'header.php';
                                value="<?= $company_base; ?>">
                     </div>
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
                         <label>Company Payment Due Date</label>
 
                         <input type="date"
@@ -396,7 +396,7 @@ include 'header.php';
                                value="<?= htmlspecialchars($company_pay_date); ?>">
                     </div>
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
                         <label>Apply GST 18%</label>
 
                         <label>
@@ -410,9 +410,9 @@ include 'header.php';
 
                 </div>
 
-                <div class="form-row">
+                <div class="con-actual-form-row">
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
                         <label>GST Amount</label>
                         <input type="text"
                                id="company_gst_value"
@@ -420,7 +420,7 @@ include 'header.php';
                                readonly>
                     </div>
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
                         <label>Total Company Amount</label>
                         <input type="text"
                                id="company_total"
@@ -438,9 +438,9 @@ include 'header.php';
 
                 <h3>Candidate Payment Details</h3>
 
-                <div class="form-row">
+                <div class="con-actual-form-row">
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
                         <label>Candidate Base Amount (₹)</label>
 
                         <input type="text"
@@ -451,7 +451,7 @@ include 'header.php';
                                value="<?= $candidate_base; ?>">
                     </div>
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
                         <label>Candidate Payment Due Date</label>
 
                         <input type="date"
@@ -459,7 +459,7 @@ include 'header.php';
                                value="<?= htmlspecialchars($candidate_pay_date); ?>">
                     </div>
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
                         <label>Apply GST 18%</label>
 
                         <label>
@@ -473,9 +473,9 @@ include 'header.php';
 
                 </div>
 
-                <div class="form-row">
+                <div class="on-actual-form-row">
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
                         <label>GST Amount</label>
 
                         <input type="text"
@@ -484,7 +484,7 @@ include 'header.php';
                                readonly>
                     </div>
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
                         <label>Total Candidate Amount</label>
 
                         <input type="text"
@@ -499,28 +499,20 @@ include 'header.php';
 
 
             <!-- BUTTONS -->
+             <div class="associate-form-actions"> 
             <button type="submit"
-                    class="submit-btn">
-
+                    class="form-submit-btn">
                 <span>✏️</span>
-                Update Placement & Payment
-
+                Update Payment
             </button>
-            <br><br>
 
             <a href="view-agreement-details.php?id=<?= $candidate_id; ?>"
-               class="btn btn-primary">
-
+               class="associate-form-cancel">
                 Cancel
-
             </a>
-
         </form>
-   
     </div>
-
 </div>
-
 </section>
 </section>
 
