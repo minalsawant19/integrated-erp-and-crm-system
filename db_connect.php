@@ -1,12 +1,15 @@
 <?php
 $servername = "localhost";
-$username = "shulventures_shulvent_shulventures	
-";
-$password = "Bwd%*UKa0I2o";
-$dbname = "shulventures_shulvent";
+$username = "root";
+$password = "";
+$dbname = "complate_shul";
 
 // Create connection
+<<<<<<< HEAD
 $conn = mysqli_connect("localhost", "root", "", "shulventures_shulvent");
+=======
+$conn = mysqli_connect("localhost", "root", "", "complate_shul");
+>>>>>>> d57ce61 (Updated project files)
 // Check connection
 if (!$conn) {
    die("Connection failed: " . mysqli_connect_error());
