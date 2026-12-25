@@ -277,24 +277,24 @@ if (isset($_POST['submit'])) {
      MAIN CONTENT
 ========================================= -->
 
-<section id="main-content">
+<section id="main-consultancy-content">
 
-    <section class="wrapper">
+    <section class="out-wrapper">
 
-        <div class="reg-w3">
+        <div class="inner-wrapper">
 
-            <div class="refollowup-card">
+            <div class="universal-form">
 
 
                 <!-- =================================
                      HEADER
                 ================================== -->
 
-                <div class="refollowup-header">
+                <div class="con-form-header">
 
-                    <div class="refollowup-title">
+                    <div class="form-title">
 
-                        <span class="phone-icon">🏢</span>
+                        <span class="con-form-header-icon">🏢</span>
 
                         <div>
 
@@ -319,13 +319,13 @@ if (isset($_POST['submit'])) {
                     action=""
                     method="post"
                     enctype="multipart/form-data"
-                    class="refollowup-form"
+                    class="con-actual-form"
                 >
 
 
                     <!-- COMPANY NAME -->
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
 
                         <label>
                             Company Name <span>*</span>
@@ -344,7 +344,7 @@ if (isset($_POST['submit'])) {
 
                     <!-- LOCATION -->
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
 
                         <label>
                             Location <span>*</span>
@@ -363,9 +363,9 @@ if (isset($_POST['submit'])) {
 
                     <!-- DOMAIN + TECHNOLOGY -->
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Working Domain <span>*</span>
@@ -382,7 +382,7 @@ if (isset($_POST['submit'])) {
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Working Technology <span>*</span>
@@ -403,9 +403,9 @@ if (isset($_POST['submit'])) {
 
                     <!-- EMPLOYEE + CONTACT PERSON -->
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 No. of Employee <span>*</span>
@@ -422,7 +422,7 @@ if (isset($_POST['submit'])) {
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Contact Person <span>*</span>
@@ -443,9 +443,9 @@ if (isset($_POST['submit'])) {
 
                     <!-- PHONE + EMAIL -->
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Mobile Number <span>*</span>
@@ -463,7 +463,7 @@ if (isset($_POST['submit'])) {
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Email <span>*</span>
@@ -484,9 +484,9 @@ if (isset($_POST['submit'])) {
 
                     <!-- MANAGER NAME + PHONE -->
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Manager Name
@@ -502,7 +502,7 @@ if (isset($_POST['submit'])) {
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Manager Phone
@@ -523,7 +523,7 @@ if (isset($_POST['submit'])) {
 
                     <!-- MANAGER EMAIL -->
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
 
                         <label>
                             Manager Email
@@ -541,9 +541,9 @@ if (isset($_POST['submit'])) {
 
                     <!-- PAY PACKAGE -->
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Pay Package Fresher <span>*</span>
@@ -560,7 +560,7 @@ if (isset($_POST['submit'])) {
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Pay Package Experienced <span>*</span>
@@ -581,7 +581,7 @@ if (isset($_POST['submit'])) {
 
                     <!-- SLA AGREED -->
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
 
                         <label>
                             SLA Agreed
@@ -616,7 +616,7 @@ if (isset($_POST['submit'])) {
                         style="display:none;"
                     >
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Pay For Fresher
@@ -633,7 +633,7 @@ if (isset($_POST['submit'])) {
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>
                                 Pay For Experienced
@@ -654,7 +654,7 @@ if (isset($_POST['submit'])) {
 
                     <!-- SLA DOCUMENT -->
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
 
                         <label>
                             Upload SLA Document
@@ -671,7 +671,7 @@ if (isset($_POST['submit'])) {
 
                     <!-- INVOICE SEND TEXT -->
 
-                    <div class="form-group">
+                    <div class="con-actual-form-group">
 
                         <label>
                             Invoice Send Text
@@ -692,16 +692,12 @@ if (isset($_POST['submit'])) {
                     <button
                         type="submit"
                         name="submit"
-                        class="submit-btn"
+                        class="form-submit-btn"
                     >
-
-                        <span>🏢</span>
-
-                        Submit
-
+                        <!-- <span>🏢</span> -->
+                         <span aria-hidden="true"><i class="fa fa-plus"></i></span>
+                        Add Associate
                     </button>
-
-
                 </form>
 
             </div>

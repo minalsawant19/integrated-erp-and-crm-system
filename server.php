@@ -13,7 +13,7 @@ $errors = array();
 
 
 // connect to the database
-$db = mysqli_connect('localhost', 'shulventures_shulvent_shulventures', 'Bwd%*UKa0I2o', 'shulventures_shulvent');
+$db = mysqli_connect('localhost', 'root', '', 'shulventures_shulvent');
 
 
 // REGISTER USER

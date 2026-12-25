@@ -31,24 +31,24 @@ $total_records = mysqli_num_rows($result);
      MAIN CONTENT
 ========================================================= -->
 
-<section id="main-content">
+<section id="main-consultancy-content">
 
-    <section class="wrapper">
+    <section class="out-wrapper">
 
-        <div class="view-clients-page">
+        <div class="cons-view-data-page">
 
 
             <!-- =================================================
                  PAGE HEADER
             ================================================== -->
 
-            <div class="view-clients-header">
+            <div class="cons-view-data-page-header">
 
-                <div class="view-clients-title-wrap">
+                <div class="cons-view-title-wrap">
 
-                    <h1 class="view-clients-title">
+                    <h1 class="cons-table-title">
 
-                        <span class="view-clients-title-icon">
+                        <span class="cons-table-title-icon">
                             📋
                         </span>
 
@@ -56,7 +56,7 @@ $total_records = mysqli_num_rows($result);
 
                     </h1>
 
-                    <p class="view-clients-subtitle">
+                    <p class="cons-table-subtitle">
                         View and manage all current job requirements
                     </p>
 
@@ -65,7 +65,7 @@ $total_records = mysqli_num_rows($result);
 
                 <!-- RECORD COUNT -->
 
-                <span class="view-clients-count">
+                <span class="cons-record-count">
 
                     <?= $total_records; ?>
 
@@ -83,25 +83,25 @@ $total_records = mysqli_num_rows($result);
                  CARD
             ================================================== -->
 
-            <div class="view-clients-card">
+            <div class="cons-table-card">
 
 
                 <!-- =================================================
                      SEARCH
                 ================================================== -->
 
-                <div class="view-clients-filter">
+                <div class="table-data-filter-section">
 
-                    <div class="view-client-search-wrap">
+                    <div class="view-record-search-wrap">
 
-                        <span class="view-client-search-icon">
+                        <span class="view-records-search-icon">
                             🔍
                         </span>
 
                         <input
                             type="text"
                             id="txt_searchall"
-                            class="view-client-search"
+                            class="table-record-search"
                             placeholder="Search company, job profile, skills..."
                             autocomplete="off"
                         >
@@ -116,37 +116,26 @@ $total_records = mysqli_num_rows($result);
                 ================================================== -->
 
                 <div
-                    class="view-clients-table-wrapper"
+                    class="cons-table-wrapper"
                     id="scrollable-content"
                 >
 
                     <table
-                        class="view-clients-table"
+                        class="cons-actual-table"
                         id="requirementTable"
                     >
 
                         <thead>
-
                             <tr>
-
                                 <th>#</th>
-
                                 <th>Company Name</th>
-
                                 <th>Job Profile</th>
-
                                 <th>Position Level</th>
-
                                 <th>Years of Experience</th>
-
                                 <th>Skills Required</th>
-
                                 <th>Open Date</th>
-
                                 <th>Close Date</th>
-
                                 <th>Select Candidate</th>
-
                                 <th>Action</th>
 
                             </tr>
@@ -219,6 +208,7 @@ $total_records = mysqli_num_rows($result);
                                 </td>
 
 
+
                                 <!-- EXPERIENCE -->
 
                                 <td>
@@ -231,10 +221,9 @@ $total_records = mysqli_num_rows($result);
 
                                 </td>
 
+                          <!-- SKILLS -->
 
-                                <!-- SKILLS -->
-
-                                <td>
+                                <td  style="min-width: 150px !important;">
 
                                     <?= htmlspecialchars(
                                         $row['skills_required'] ?? '',
@@ -243,6 +232,7 @@ $total_records = mysqli_num_rows($result);
                                     ); ?>
 
                                 </td>
+                                
 
 
                                 <!-- OPEN DATE -->
@@ -290,7 +280,7 @@ $total_records = mysqli_num_rows($result);
 
                                     <button
                                         type="button"
-                                        class="view-client-view-btn"
+                                        class="table-record-action-btn"
                                         onclick="window.location.href='view-requirement-detail.php?id=<?= $id; ?>';"
                                     >
                                         View
@@ -300,14 +290,12 @@ $total_records = mysqli_num_rows($result);
 
                                     <button
                                         type="button"
-                                        class="view-client-defaulter-btn"
+                                        class="table-record-action-close-btn"
                                         onclick="window.location.href='delete2.php?id=<?= $id; ?>';"
                                     >
                                         Close
                                     </button>
-
                                 </td>
-
                             </tr>
 
                         <?php

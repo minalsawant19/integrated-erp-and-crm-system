@@ -41,24 +41,24 @@ $total_records = mysqli_num_rows($result);
      MAIN CONTENT
 ========================================================= -->
 
-<section id="main-content">
+<section id="main-consultancy-content">
 
-<section class="wrapper">
+<section class="out-wrapper">
 
-<div class="view-clients-page">
+<div class="cons-view-data-page">
 
 
     <!-- =====================================================
          PAGE HEADER
     ====================================================== -->
 
-    <div class="view-clients-header">
+    <div class="cons-view-data-page-header">
 
-        <div class="view-clients-title-wrap">
+        <div class="cons-view-title-wrap">
 
-            <h1 class="view-clients-title">
+            <h1 class="cons-table-title">
 
-                <span class="view-clients-title-icon">
+                <span class="cons-table-title-icon">
                     🤝
                 </span>
 
@@ -66,7 +66,7 @@ $total_records = mysqli_num_rows($result);
 
             </h1>
 
-            <p class="view-clients-subtitle">
+            <p class="cons-table-subtitle">
 
                 View and manage all associate companies
 
@@ -77,7 +77,7 @@ $total_records = mysqli_num_rows($result);
 
         <!-- RECORD COUNT -->
 
-        <span class="view-clients-count">
+        <span class="cons-record-count">
 
             <?= $total_records; ?>
 
@@ -95,72 +95,56 @@ $total_records = mysqli_num_rows($result);
          CARD
     ====================================================== -->
 
-    <div class="view-clients-card">
+    <div class="cons-table-card">
 
 
         <!-- =================================================
              SEARCH
         ================================================== -->
 
-        <div class="view-clients-filter">
+        <div class="table-data-filter-section">
 
-            <div class="view-client-search-wrap">
+            <div class="view-record-search-wrap">
 
-                <span class="view-client-search-icon">
+                <span class="view-records-search-icon">
                     🔍
                 </span>
 
                 <input
                     type="text"
                     id="txt_searchall"
-                    class="view-client-search"
+                    class="table-record-search"
                     placeholder="Search company, location, contact person, mobile, email..."
                     autocomplete="off"
                 >
-
             </div>
-
         </div>
-
 
         <!-- =================================================
              TABLE
         ================================================== -->
 
         <div
-            class="view-clients-table-wrapper"
+            class="cons-table-wrapper"
             id="scrollable-content"
         >
 
             <table
-                class="view-clients-table"
+                class="cons-actual-table"
                 id="associateTable"
             >
-
                 <thead>
-
                 <tr>
-
                     <th>#</th>
-
                     <th>Company Name</th>
-
                     <th>Location</th>
-
                     <th>Contact Person</th>
-
                     <th>Mobile No.</th>
-
                     <th>Email</th>
-
                     <th>SLA</th>
-
                     <th>Action</th>
-
                 </tr>
-
                 </thead>
-
 
                 <tbody>
 
@@ -226,7 +210,7 @@ $total_records = mysqli_num_rows($result);
 
                     <!-- PHONE -->
 
-                    <td>
+                    <td class="record-phone-column">
 
                         <?= htmlspecialchars(
                             $row['phone'] ?? '',
@@ -269,15 +253,11 @@ $total_records = mysqli_num_rows($result);
 
                         <a
                             href="view-associate-details.php?id=<?= (int)$row['Id']; ?>"
-                            class="view-client-action-btn"
+                            class="table-record-action-btn"
                         >
-
                             View
-
                         </a>
-
                     </td>
-
                 </tr>
 
                 <?php

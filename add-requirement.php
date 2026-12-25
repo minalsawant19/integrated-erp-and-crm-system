@@ -172,38 +172,31 @@ include 'header.php';
      MAIN CONTENT START
 ========================================================= -->
 
-<section id="main-content">
+<section id="main-consultancy-content">
 
-    <section class="wrapper">
+    <section class="out-wrapper">
 
-        <div class="reg-w3">
+        <div class="inner-wrapper">
 
-            <div class="refollowup-card">
+            <div class="universal-form">
 
 
                 <!-- =================================================
                      HEADER
                 ================================================== -->
 
-                <div class="refollowup-header">
+                <div class="con-form-header">
 
-                    <div class="refollowup-title">
+                    <div class="form-title">
 
-                        <span class="phone-icon">💼</span>
+                        <span class="con-form-header-icon">💼</span>
 
                         <div>
-
                             <h2>Requirements</h2>
-
                             <p>Add new job requirement details</p>
-
                         </div>
-
                     </div>
-
                 </div>
-
-
 
                 <!-- =================================================
                      FORM
@@ -212,19 +205,16 @@ include 'header.php';
                 <form
                     action=""
                     method="post"
-                    class="refollowup-form"
+                    class="con-actual-form"
                 >
 
 
                     <!-- Company Name + Location -->
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
-
-                        <div class="form-group">
-
+                        <div class="con-actual-form-group">
                             <label>Company Name</label>
-
                             <input
                                 type="text"
                                 name="company_name"
@@ -232,14 +222,11 @@ include 'header.php';
                                 required
                                 value=""
                             >
-
                         </div>
 
 
-                        <div class="form-group">
-
+                        <div class="con-actual-form-group">
                             <label>Location</label>
-
                             <input
                                 type="text"
                                 name="location"
@@ -247,9 +234,7 @@ include 'header.php';
                                 required
                                 value=""
                             >
-
                         </div>
-
 
                     </div>
 
@@ -257,10 +242,10 @@ include 'header.php';
 
                     <!-- Position Level + Experience -->
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Position Level</label>
 
@@ -289,7 +274,7 @@ include 'header.php';
 
 
                         <div
-                            class="form-group"
+                            class="con-actual-form-group"
                             id="experience-container"
                             style="display:none;"
                         >
@@ -313,10 +298,10 @@ include 'header.php';
 
                     <!-- Number of Positions + Job Profile -->
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Number of Positions</label>
 
@@ -333,7 +318,7 @@ include 'header.php';
 
 
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Job Profile</label>
 
@@ -354,9 +339,9 @@ include 'header.php';
 
                     <!-- Job Description -->
 
-                    <div class="form-row">
+                    
 
-                        <div class="form-group full-width">
+                        <div class="con-actual-form-group full-width">
 
                             <label>Job Description</label>
 
@@ -369,32 +354,16 @@ include 'header.php';
 
                         </div>
 
-                    </div>
+                    
 
 
 
                     <!-- Skills + Education -->
 
-                    <div class="form-row">
+                    <div class="con-actual-form-row">
 
 
-                        <div class="form-group">
-
-                            <label>Skills Required</label>
-
-                            <input
-                                type="text"
-                                name="skills_required"
-                                placeholder="SKILLS REQUIRED"
-                                required
-                                value=""
-                            >
-
-                        </div>
-
-
-
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Education</label>
 
@@ -409,15 +378,15 @@ include 'header.php';
                         </div>
 
 
-                    </div>
+                    
 
 
 
                     <!-- Open Date -->
 
-                    <div class="form-row">
+                    
 
-                        <div class="form-group">
+                        <div class="con-actual-form-group">
 
                             <label>Open Date</label>
 
@@ -431,32 +400,33 @@ include 'header.php';
 
                     </div>
 
+                     <div class="con-actual-form-group">
 
+                            <label>Skills Required</label>
 
-                    <!-- Submit -->
+                            <input
+                                type="text"
+                                name="skills_required"
+                                placeholder="SKILLS REQUIRED"
+                                required
+                                value=""
+                            >
+
+                        </div>
 
                     <button
                         type="submit"
                         name="submit"
-                        class="submit-btn"
+                        class="form-submit-btn"
                     >
 
-                        <span>💼</span>
-
-                        Submit
-
+                        <span aria-hidden="true"><i class="fa fa-plus"></i></span>
+                        Add Requirement
                     </button>
-
-
                 </form>
-
-
             </div>
-
         </div>
-
     </section>
-
 </section>
 
 <!-- =========================================================
