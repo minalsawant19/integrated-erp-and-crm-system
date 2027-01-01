@@ -2635,7 +2635,7 @@ background: linear-gradient(135deg, #2fc75d, #107127);
     padding: 5px;
     border: 1px solid rgba(221, 194, 255, .18);
     border-radius: 10px;
-    background: linear-gradient(180deg, #651dad 0%, #53148f 100%);
+    background: linear-gradient(135deg, #51218f 0%, #6325a8 100%);
     box-shadow: 0 4px 12px rgba(36, 10, 71, .18);
 }
 
@@ -2656,7 +2656,7 @@ background: linear-gradient(135deg, #2fc75d, #107127);
     padding: 5px;
     border: 1px solid rgba(221, 194, 255, .2);
     border-radius: 8px;
-    /* background: linear-gradient(135deg, #42166f, #54208b) !important; */
+    background: linear-gradient(135deg, #42166f, #54208b) !important;
 }
 
 .sidebar-menu ul.consultancy-sub ul.sub li a:hover,
